@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool-Life Register</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eceae4;--pan:#f6f5f1;--ink:#17191b;--mu:#68645c;--rule:#c4c0b6;--ac:#c8410b;--ok:#2d6a3e;--wn:#a86b00;--cr:#b3261e;
+--sans:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,Menlo,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141617;--pan:#1b1e20;--ink:#e9e6df;--mu:#9a968c;--rule:#383c3f;--ac:#ff7a3d;--ok:#5fbf79;--wn:#e6a93b;--cr:#ff6b5e}}
+:root[data-theme="dark"]{--bg:#141617;--pan:#1b1e20;--ink:#e9e6df;--mu:#9a968c;--rule:#383c3f;--ac:#ff7a3d;--ok:#5fbf79;--wn:#e6a93b;--cr:#ff6b5e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans)}
+.mono,.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{border-bottom:2px solid var(--ink);padding:14px 16px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.hd{display:flex;justify-content:space-between;align-items:baseline;max-width:860px;margin:0 auto}
+h1{font:600 1.05rem var(--mono);letter-spacing:.06em;text-transform:uppercase;margin:0}
+.sub{font:.75rem var(--mono);color:var(--mu)}
+nav{display:flex;gap:2px;max-width:860px;margin:10px auto 0;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);font:500 .9rem var(--sans);min-height:46px;padding:0 14px;cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--ac)}
+main{max-width:860px;margin:0 auto;padding:8px 16px 48px}
+h2{font:600 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);background:var(--pan);margin-top:16px}
+.stats div{padding:10px 14px;border-right:1px solid var(--rule)}.stats div:last-child{border:0}
+.stats b{display:block;font:500 1.8rem var(--mono)}.stats span{font-size:.75rem;color:var(--mu)}
+.rw{display:grid;grid-template-columns:70px 1.3fr 1.6fr 64px 92px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--rule)}
+.rw.h{font:.68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:6px 0;border-bottom:1px solid var(--ink)}
+.tg{font:600 .95rem var(--mono)}.mu{color:var(--mu);font-size:.82rem}
+.g{height:12px;border:1px solid var(--ink);position:relative;background:var(--pan)}.g i{display:block;height:100%}
+.g::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--bg) calc(10% - 1px) 10%)}
+.s{font:600 .72rem var(--mono);letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.s::before{content:"";width:9px;height:9px;background:currentColor}
+@media(max-width:600px){.rw{grid-template-columns:62px 1fr auto;row-gap:6px}.rw .gc{grid-column:1/-1;order:5}.rw.h{display:none}.rw .pc{text-align:right}.rw .mc{display:none}}
+.pn{background:var(--pan);border:1px solid var(--ink);padding:14px;margin-bottom:12px}
+label{display:block;font:.68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:12px 0 4px}label:first-child{margin-top:0}
+input,select{width:100%;min-height:48px;padding:8px 10px;font:1rem var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--ink);border-radius:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+button.b{min-height:48px;padding:0 18px;font:600 .85rem var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:0;cursor:pointer}
+button.b.p{background:var(--ac);border-color:var(--ac);color:#fff}button.b.o{background:none;color:var(--ink)}button.b.full{width:100%;margin-top:14px}
+.bt{display:flex;gap:10px;margin-top:10px}.bt{flex-wrap:wrap}.bt>*{flex:1 1 150px}
+.tm{font:500 3rem var(--mono);text-align:center;margin:14px 0 4px;letter-spacing:.04em}
+table{border-collapse:collapse;width:100%;font-size:.84rem}th{font:.66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--ink)}
+td{padding:7px 8px 7px 0;border-bottom:1px solid var(--rule);white-space:nowrap}.wrap{overflow-x:auto}
+.hb{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:.85rem}.hb .g::after{display:none}.hb .g{height:10px}.hb .n{text-align:right}
+.big{font:500 2rem var(--mono)}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toast{position:fixed;left:16px;right:16px;max-width:420px;margin:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 14px;font:.85rem var(--mono);display:none;z-index:9}
+.so{background:none;border:0;color:var(--ac);font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0 6px 8px}
+.rl{font:.68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);padding:1px 6px;margin-left:6px}
+</style>
+</head>
+<body>
+<header><div class="hd"><h1>Tool-Life Register</h1><span class="sub"><span id="dt"></span> <span id="us"></span></span></div><nav id="nav"></nav></header>
+<main id="m"></main>
+<div class="toast" id="toast"></div>
+<script>
+var KEY="tlt_v2",S,U=null,tab="home",t0=null,tI=null;
+function seed(){
+ var ms=[{id:1,name:"Lathe A",type:"Manual"},{id:2,name:"Lathe B",type:"Manual"},{id:3,name:"Lathe C",type:"Semi-CNC"}];
+ var tl=[["T01","Turning","Carbide CNMG",450,300,1],["T02","Facing","Carbide WNMG",420,240,1],["T03","Threading","HSS",300,180,2],["T04","Grooving","Carbide",650,200,2],["T05","Boring","Carbide DCMT",500,260,3],["T06","Parting","HSS",350,150,3]];
+ var used=[270,100,165,40,235,60],parts=[540,200,110,35,470,90];
+ S={machines:ms,tools:tl.map(function(x,i){return{id:i+1,tag:x[0],type:x[1],grade:x[2],cost:x[3],limit:x[4],machine:x[5],used:used[i],parts:parts[i],cycles:1}}),logs:[],
+ changes:[{ts:Date.now()-864e5*9,tool:1,reason:"Normal wear",op:"Ram",life:310,parts:620,mat:"Mild Steel"},{ts:Date.now()-864e5*5,tool:4,reason:"Broken",op:"Sita",life:90,parts:70,mat:"Stainless"},{ts:Date.now()-864e5*3,tool:3,reason:"Poor finish",op:"Ram",life:150,parts:95,mat:"Mild Steel"},{ts:Date.now()-864e5*2,tool:2,reason:"Chipped",op:"Hari",life:120,parts:100,mat:"Aluminium"}],nid:20,pin:"1234"};save()}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.tools)seed();if(!S.pin)S.pin="1234";S.tools.forEach(function(t){if(t.stock==null){t.stock=t.id%3==0?0:2;t.reorder=1}if(!t.flag)t.flag="";if(!t.note)t.note=""});S.machines.forEach(function(m){if(m.repair==null)m.repair=m.id==2?"Tailstock has play, needs service":""});try{U=JSON.parse(localStorage.getItem("tlt_user"))}catch(e){U=null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pct(t){return Math.round(t.used/t.limit*100)}
+function st(t){var p=pct(t);return p>=100?["Replace now","var(--cr)"]:p>90?["Critical","var(--cr)"]:p>=70?["Due soon","var(--wn)"]:["OK","var(--ok)"]}
+function mname(id){var m=S.machines.find(function(x){return x.id==id});return m?m.name:"-"}
+function tname(id){var t=S.tools.find(function(x){return x.id==id});return t?t.tag+" "+t.type:"-"}
+function toast(s){var t=$("toast");t.textContent=s;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},2400)}
+function row(t){var s=st(t),p=Math.min(pct(t),100);
+ return '<div class="rw"><span class="tg">'+esc(t.tag)+'</span><div>'+esc(t.type)+'<div class="mu">'+esc(t.grade)+'</div></div><div class="gc"><div class="g"><i style="width:'+p+'%;background:'+s[1]+'"></i></div><div class="mu mono" style="margin-top:3px">'+t.used+' / '+t.limit+' min · '+t.parts+' parts</div></div><span class="n pc" style="font-size:1.05rem">'+pct(t)+'%</span><span class="s mc" style="color:'+s[1]+'">'+s[0]+'</span></div>'}
+var HEAD='<div class="rw h"><span>Tag</span><span>Type</span><span>Life used</span><span>%</span><span>Status</span></div>';
+function home(){
+ var al=S.tools.filter(function(t){return pct(t)>=70}).sort(function(a,b){return pct(b)-pct(a)}),rep=S.tools.filter(function(t){return pct(t)>=100}).length;
+ return '<div class="stats"><div><b>'+S.tools.length+'</b><span>Tools in service</span></div><div><b style="color:var(--wn)">'+al.length+'</b><span>Due or overdue</span></div><div><b style="color:var(--cr)">'+rep+'</b><span>Replace now</span></div></div>'+
+ '<h2>Needs attention</h2>'+(al.length?HEAD+al.map(row).join(""):'<p class="mu">No tools are near their limit.</p>')+
+ '<h2>In good condition</h2>'+HEAD+S.tools.filter(function(t){return pct(t)<70}).map(row).join("")}
+function opts(a,f){return a.map(f).join("")}
+function logv(){
+ return '<h2>Record usage</h2><div class="pn"><div class="f"><div><label>Machine</label><select id="lm" onchange="fillT()">'+opts(S.machines,function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'})+'</select></div><div><label>Tool</label><select id="lt"></select></div></div>'+
+ '<div class="f"><div><label>Operator</label><input id="lo" autocomplete="off" value="'+esc(U.name)+'"></div><div><label>Workpiece material</label><select id="lw"><option>Mild Steel</option><option>Stainless</option><option>Aluminium</option><option>Brass</option><option>Cast Iron</option></select></div></div>'+
+ '<div class="tm" id="tm">00:00</div><div class="bt"><button class="b p" onclick="tstart()">Start</button><button class="b o" onclick="tstop()">Stop</button></div>'+
+ '<div class="f" style="margin-top:6px"><div><label>Minutes in cut</label><input id="lmin" type="number" inputmode="decimal" min="0" step="0.5"></div><div><label>Parts made</label><input id="lp" type="number" inputmode="numeric" min="0"></div></div>'+
+ '<button class="b full" onclick="saveLog()">Save entry</button></div>'+
+ '<h2>Recent entries</h2><div class="wrap"><table><tr><th>Time</th><th>Tool</th><th>Min</th><th>Parts</th><th>Operator</th></tr>'+
+ (S.logs.slice(-8).reverse().map(function(l){return'<tr><td class="mono">'+new Date(l.ts).toLocaleString([], {day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+'</td><td>'+esc(tname(l.tool))+'</td><td class="n">'+l.min+'</td><td class="n">'+l.parts+'</td><td>'+esc(l.op)+'</td></tr>'}).join("")||'<tr><td colspan="5" class="mu">No entries yet.</td></tr>')+'</table></div>'}
+function fillT(){var m=$("lm").value;$("lt").innerHTML=opts(S.tools.filter(function(t){return t.machine==m}),function(t){return'<option value="'+t.id+'">'+esc(t.tag+" – "+t.type+" ("+pct(t)+"%)")+'</option>'})}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+function tstart(){if(t0)return;t0=Date.now();tI=setInterval(function(){var e=$("tm");if(e)e.textContent=fmt(Math.floor((Date.now()-t0)/1000))},500)}
+function tstop(){if(!t0)return;var m=(Date.now()-t0)/60000;clearInterval(tI);t0=null;$("lmin").value=Math.max(0.1,Math.round(m*10)/10);toast("Timer stopped. Enter parts and save.")}
+function saveLog(){var tool=+$("lt").value,min=parseFloat($("lmin").value),p=parseInt($("lp").value||"0",10),op=$("lo").value.trim();
+ if(!tool)return toast("Select a tool.");if(!(min>0))return toast("Enter minutes in cut.");if(!op)return toast("Enter operator name.");
+ var t=S.tools.find(function(x){return x.id==tool});t.used=Math.round((t.used+min)*10)/10;t.parts+=p||0;
+ S.logs.push({ts:Date.now(),tool:tool,machine:t.machine,op:op,mat:$("lw").value,min:min,parts:p||0});
+ try{localStorage.setItem("tlt_op",op)}catch(e){}save();toast(t.tag+" at "+pct(t)+"% – "+st(t)[0]);t0=null;clearInterval(tI);render()}
+function toolsv(){
+ return '<h2>Tool register</h2>'+S.tools.map(function(t){var s=st(t);return'<div class="pn"><div class="tr"><div><span class="tg">'+esc(t.tag)+'</span> &nbsp;'+esc(t.type)+'<div class="mu">'+esc(t.grade)+' · Rs '+t.cost+' · '+esc(mname(t.machine))+' · cycle '+t.cycles+' · spares '+(t.stock||0)+(t.flag?' · '+esc(t.flag):'')+'</div></div><span class="s" style="color:'+s[1]+'">'+pct(t)+'%</span></div>'+
+ '<div class="bt"><select id="rs'+t.id+'" aria-label="Reason"><option>Normal wear</option><option>Chipped</option><option>Broken</option><option>Poor finish</option><option>Other</option></select><button class="b o" onclick="repl('+t.id+')">Record change</button></div>'+(U.role=="sup"?supRow(t):"")+'</div>'}).join("")+
+ (U.role!="sup"?"":'<h2>Add tool</h2><div class="pn"><div class="f"><div><label>Tag</label><input id="nt"></div><div><label>Type</label><select id="ny"><option>Turning</option><option>Facing</option><option>Threading</option><option>Grooving</option><option>Boring</option><option>Parting</option></select></div></div>'+
+ '<div class="f"><div><label>Insert grade</label><input id="ng"></div><div><label>Cost (Rs)</label><input id="nc" type="number" min="0"></div></div>'+
+ '<div class="f"><div><label>Life limit (min)</label><input id="nl" type="number" min="1"></div><div><label>Machine</label><select id="nm">'+opts(S.machines,function(m){return'<option value="'+m.id+'">'+esc(m.name)+'</option>'})+'</select></div></div><div class="f"><div><label>Spares in stock</label><input id="ns" type="number" min="0" value="1"></div><div><label>Reorder level</label><input id="nr" type="number" min="0" value="1"></div></div><button class="b full" onclick="addTool()">Add tool</button></div>'+
+ '<h2>Add machine</h2><div class="pn"><div class="f"><div><label>Name</label><input id="mn"></div><div><label>Type</label><select id="mt"><option>Manual</option><option>Semi-CNC</option></select></div></div><button class="b full" onclick="addM()">Add machine</button></div>'+machPanel())}
+function repl(id){var t=S.tools.find(function(x){return x.id==id}),op=U.name;var last=S.logs.filter(function(l){return l.tool==id}).pop();
+ S.changes.push({ts:Date.now(),tool:id,reason:$("rs"+id).value,op:op,life:t.used,parts:t.parts,mat:last?last.mat:"-"});var sp=t.stock||0;if(sp>0)t.stock=sp-1;t.used=0;t.parts=0;t.cycles++;save();toast(t.tag+" changed."+(sp>0?" Spare used, "+t.stock+" left.":" No spare in stock. Added to purchase list."));render()}
+function addTool(){var tag=$("nt").value.trim(),l=parseFloat($("nl").value);if(!tag||!(l>0))return toast("Enter a tag and life limit.");
+ S.tools.push({id:++S.nid,tag:tag,type:$("ny").value,grade:$("ng").value.trim()||"-",cost:parseFloat($("nc").value)||0,limit:l,machine:+$("nm").value,used:0,parts:0,cycles:1,stock:parseInt($("ns").value||"0",10)||0,reorder:parseInt($("nr").value||"1",10)||0,flag:"",note:""});save();toast("Tool added.");render()}
+function addM(){var n=$("mn").value.trim();if(!n)return toast("Enter a machine name.");S.machines.push({id:++S.nid,name:n,type:$("mt").value});save();toast("Machine added.");render()}
+function bars(o,u,c){var k=Object.keys(o),mx=Math.max.apply(null,k.map(function(x){return o[x]}).concat([1]));
+ return k.length?k.map(function(x){return'<div class="hb"><span>'+esc(x)+'</span><div class="g"><i style="width:'+o[x]/mx*100+'%;background:'+c+'"></i></div><span class="n">'+Math.round(o[x]*10)/10+u+'</span></div>'}).join(""):'<p class="mu">No data yet.</p>'}
+function reports(){
+ var avg={},cnt={},fr={},mc={},mt={},spend=0,parts=0;
+ S.changes.forEach(function(c){var t=S.tools.find(function(x){return x.id==c.tool});if(!t)return;avg[t.type]=(avg[t.type]||0)+c.life;cnt[t.type]=(cnt[t.type]||0)+1;fr[c.reason]=(fr[c.reason]||0)+1;spend+=t.cost;parts+=c.parts;if(c.mat&&c.mat!=="-"){(mt[c.mat]=mt[c.mat]||[]).push(c.life)}});
+ Object.keys(avg).forEach(function(k){avg[k]=avg[k]/cnt[k]});var am={};Object.keys(mt).forEach(function(k){am[k]=mt[k].reduce(function(a,b){return a+b},0)/mt[k].length});
+ S.tools.forEach(function(t){var n=mname(t.machine);mc[n]=(mc[n]||0)+t.used});
+ var sug=Object.keys(avg).map(function(k){return'<tr><td>'+esc(k)+'</td><td class="n">'+Math.round(avg[k])+' min</td><td class="n">'+cnt[k]+'</td></tr>'}).join("");
+ return '<div class="stats" style="grid-template-columns:1fr 1fr"><div><b>'+(parts?"Rs "+(spend/parts).toFixed(2):"-")+'</b><span>Tool cost per part</span></div><div><b>'+S.changes.length+'</b><span>Tool changes recorded</span></div></div>'+
+ '<h2>Average life by tool type</h2>'+bars(avg," min","var(--ac)")+'<h2>Average life by material</h2>'+bars(am," min","var(--ac)")+
+ '<h2>Reasons for change</h2>'+bars(fr,"","var(--cr)")+'<h2>Minutes on current tools, by machine</h2>'+bars(mc," min","var(--ink)")+
+ '<h2>Expected life (estimate)</h2><p class="mu">Average of past lifespans. Treat as a guide only.</p><div class="wrap"><table><tr><th>Type</th><th>Expected</th><th>Samples</th></tr>'+(sug||'<tr><td colspan="3" class="mu">Not enough data.</td></tr>')+'</table></div>'+
+ '<h2>Change history</h2><div class="wrap"><table><tr><th>Date</th><th>Tool</th><th>Reason</th><th>Life</th><th>By</th></tr>'+S.changes.slice().reverse().map(function(c){return'<tr><td class="mono">'+new Date(c.ts).toLocaleDateString([], {day:"2-digit",month:"short"})+'</td><td>'+esc(tname(c.tool))+'</td><td>'+esc(c.reason)+'</td><td class="n">'+Math.round(c.life)+' min</td><td>'+esc(c.op)+'</td></tr>'}).join("")+'</table></div>'+
+ '<div class="bt" style="margin-top:20px"><button class="b o" onclick="copyCSV()">Copy usage as CSV</button><button class="b o" onclick="backup()">Copy backup</button><button class="b o" onclick="restore()">Restore backup</button><button class="b o" onclick="changePin()">Change PIN</button><button class="b o" onclick="resetAll()">Reset sample data</button><button class="b o" onclick="theme()">Light / dark</button></div>'}
+function copyCSV(){var r=["time,machine,tool,operator,material,minutes,parts"];S.logs.forEach(function(l){r.push([new Date(l.ts).toISOString(),mname(l.machine),tname(l.tool),l.op,l.mat,l.min,l.parts].map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(","))});
+ try{navigator.clipboard.writeText(r.join("\n")).then(function(){toast("CSV copied to clipboard.")},function(){toast("Copy blocked by browser.")})}catch(e){toast("Copy not supported.")}}
+function resetAll(){if(confirm("Reset all data to the sample set?")){seed();render()}}
+function theme(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);r.setAttribute("data-theme",d?"light":"dark")}
+function loginView(){$("nav").innerHTML="";$("us").innerHTML="";$("m").innerHTML='<h2>Sign in</h2><div class="pn"><label>Your name</label><input id="ln" autocomplete="off" value="'+esc(localStorage.getItem("tlt_op")||"")+'"><label>Role</label><select id="lr" onchange="rolech()"><option value="op">Operator</option><option value="sup">Supervisor</option></select><div id="lpw" style="display:none"><label>Supervisor PIN</label><input id="lpin" type="password" inputmode="numeric" autocomplete="off"></div><button class="b p full" onclick="login()">Sign in</button><p class="mu">Operators can record usage and tool changes. Supervisors can also add tools and machines and view reports. Demo supervisor PIN: 1234. This sign-in only separates screens on this device and is not secure.</p></div>'}
+function rolech(){$("lpw").style.display=$("lr").value=="sup"?"block":"none"}
+function login(){var n=$("ln").value.trim(),r=$("lr").value;if(!n)return toast("Enter your name.");if(r=="sup"&&$("lpin").value!==S.pin)return toast("Wrong PIN.");U={name:n,role:r};try{localStorage.setItem("tlt_user",JSON.stringify(U));localStorage.setItem("tlt_op",n)}catch(e){}tab="home";render()}
+function logout(){U=null;try{localStorage.removeItem("tlt_user")}catch(e){}t0=null;clearInterval(tI);render()}
+function changePin(){var p=prompt("New supervisor PIN (4 characters or more):");if(p&&p.length>=4){S.pin=p;save();toast("PIN changed.")}else if(p!==null)toast("PIN too short.")}
+function nbuy(t){var ro=t.reorder==null?1:t.reorder;return Math.max(0,ro-(t.stock||0)+(pct(t)>=100?1:0))}
+function supRow(t){var fo=["","Needs repair","Needs regrind","Remove from service"].map(function(o){return'<option value="'+o+'"'+(t.flag==o?" selected":"")+'>'+(o||"None")+'</option>'}).join("");
+ return '<div class="f" style="margin-top:12px"><div><label>Spares in stock</label><input id="st'+t.id+'" type="number" min="0" value="'+(t.stock||0)+'"></div><div><label>Reorder level</label><input id="ro'+t.id+'" type="number" min="0" value="'+(t.reorder==null?1:t.reorder)+'"></div><div><label>Condition flag</label><select id="fl'+t.id+'">'+fo+'</select></div></div><label>Note</label><input id="nn'+t.id+'" value="'+esc(t.note||"")+'"><button class="b o full" onclick="upd('+t.id+')">Save details</button>'}
+function upd(id){var t=S.tools.find(function(x){return x.id==id});t.stock=Math.max(0,parseInt($("st"+id).value||"0",10)||0);t.reorder=Math.max(0,parseInt($("ro"+id).value||"0",10)||0);t.flag=$("fl"+id).value;t.note=$("nn"+id).value.trim();save();toast(t.tag+" details saved.");render()}
+function machPanel(){return '<h2>Machine condition</h2>'+S.machines.map(function(m){return'<div class="pn"><div class="tr"><b>'+esc(m.name)+'</b><span class="mu">'+esc(m.type)+'</span></div><label>Repair note (leave blank if fine)</label><input id="mr'+m.id+'" value="'+esc(m.repair||"")+'"><button class="b o full" onclick="setM('+m.id+')">Save</button></div>'}).join("")}
+function setM(id){var m=S.machines.find(function(x){return x.id==id});m.repair=$("mr"+id).value.trim();save();toast(m.name+" saved.");render()}
+function actv(){
+ var rn=S.tools.filter(function(t){return pct(t)>=100}),fl=S.tools.filter(function(t){return t.flag}),mr=S.machines.filter(function(m){return m.repair}),bl=S.tools.filter(function(t){return nbuy(t)>0}),
+ tot=bl.reduce(function(a,t){return a+nbuy(t)*t.cost},0);
+ var h='<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"><div><b style="color:var(--cr)">'+rn.length+'</b><span>Replace now</span></div><div><b style="color:var(--wn)">'+(fl.length+mr.length)+'</b><span>Repairs</span></div><div><b>'+bl.length+'</b><span>Items to buy</span></div><div><b>'+tot+'</b><span>Est. cost, Rs</span></div></div>';
+ h+='<h2>Replace now</h2>'+(rn.length?'<div class="wrap"><table><tr><th>Tag</th><th>Type</th><th>Machine</th><th>Life</th><th>Spares</th><th>Action</th></tr>'+rn.map(function(t){return'<tr><td class="tg">'+esc(t.tag)+'</td><td>'+esc(t.type)+'</td><td>'+esc(mname(t.machine))+'</td><td class="n">'+pct(t)+'%</td><td class="n">'+(t.stock||0)+'</td><td>'+((t.stock||0)>0?"Fit a spare":"No spare, buy first")+'</td></tr>'}).join("")+'</table></div>':'<p class="mu">No tools are past their limit.</p>');
+ h+='<h2>Repair and regrind</h2>'+(fl.length+mr.length?'<div class="wrap"><table><tr><th>Item</th><th>Issue</th><th>Note</th></tr>'+fl.map(function(t){return'<tr><td><span class="tg">'+esc(t.tag)+'</span> '+esc(t.type)+'</td><td>'+esc(t.flag)+'</td><td>'+esc(t.note||"")+'</td></tr>'}).join("")+mr.map(function(m){return'<tr><td>'+esc(m.name)+'</td><td>Machine repair</td><td>'+esc(m.repair)+'</td></tr>'}).join("")+'</table></div>':'<p class="mu">Nothing is flagged.</p>');
+ h+='<h2>Purchase list</h2>'+(bl.length?'<div class="wrap"><table><tr><th>Tag</th><th>Type / grade</th><th>Stock</th><th>Reorder at</th><th>Buy</th><th>Est. Rs</th></tr>'+bl.map(function(t){return'<tr><td class="tg">'+esc(t.tag)+'</td><td>'+esc(t.type)+' / '+esc(t.grade)+'</td><td class="n">'+(t.stock||0)+'</td><td class="n">'+(t.reorder==null?1:t.reorder)+'</td><td class="n">'+nbuy(t)+'</td><td class="n">'+nbuy(t)*t.cost+'</td></tr>'}).join("")+'<tr><td colspan="5"><b>Total</b></td><td class="n"><b>'+tot+'</b></td></tr></table></div><div class="bt"><button class="b o" onclick="copyBuy()">Copy purchase list</button></div>':'<p class="mu">Stock levels are fine. Nothing to buy.</p>');
+ return h}
+function copyBuy(){var r=["Purchase list"];S.tools.forEach(function(t){var n=nbuy(t);if(n>0)r.push(n+" x "+t.type+" "+t.grade+" ("+t.tag+") - Rs "+n*t.cost)});
+ try{navigator.clipboard.writeText(r.join("\n")).then(function(){toast("Purchase list copied.")},function(){toast("Copy blocked by browser.")})}catch(e){toast("Copy not supported.")}}
+function backup(){try{navigator.clipboard.writeText(JSON.stringify(S)).then(function(){toast("Backup copied. Paste it into a note to keep it.")},function(){toast("Copy blocked by browser.")})}catch(e){toast("Copy not supported.")}}
+function restore(){var p=prompt("Paste your backup text here:");if(!p)return;try{var d=JSON.parse(p);if(!d.tools||!d.machines)throw 0;S=d;save();toast("Backup restored.");render()}catch(e){toast("That is not a valid backup.")}}
+var TABS=[["home","Overview"],["log","Record usage"],["tools","Tools"],["act","Action list"],["rep","Reports"]];
+function render(){if(!U)return loginView();$("us").innerHTML='<span class="rl">'+(U.role=="sup"?"Supervisor":"Operator")+'</span> '+esc(U.name)+' <button class="so" onclick="logout()">Sign out</button>';$("nav").innerHTML=TABS.filter(function(t){return (t[0]!="rep"&&t[0]!="act")||U.role=="sup"}).map(function(t){return'<button class="'+(tab==t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+ $("m").innerHTML=tab=="home"?home():tab=="log"?logv():tab=="tools"?toolsv():tab=="act"?actv():reports();if(tab=="log")fillT();$("dt").textContent=new Date().toLocaleDateString([], {day:"2-digit",month:"short",year:"numeric"})}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+load();render();
+</script>
+</body>
+</html>
